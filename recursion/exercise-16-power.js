@@ -10,11 +10,10 @@
  * @param {number} result
  * @returns {number}
  */
-function power(base, exponent, result = 1) {
-    if (exponent === 0) return result;
+function power(base, exponent) {
+    if (exponent === 0) return 1;
 
-    // otherwise...
-    return power(base, exponent - 1, (result *= base));
+    return base * power(base, exponent - 1);
 }
 
 console.log(power(2, 0)); // 1
